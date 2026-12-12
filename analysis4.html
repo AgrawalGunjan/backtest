@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Switch Analysis - Stock Market Dashboard</title>
+    <link rel="stylesheet" href="css/styles.css?v=20261212">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.6.3/chart.umd.min.js"></script>
+    <script src="https://unpkg.com/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Stock Market Analysis Dashboard</h1>
+            <nav>
+                <a href="index.html">Returns Analysis</a>
+                <a href="analysis2.html">Risk Analysis</a>
+                <a href="analysis3.html">Tracking Error Analysis</a>
+                <a href="analysis4.html" class="active">Switch Analysis</a>
+                <a href="downloaddata.html">Download NAV Data</a>
+            </nav>
+        </header>
+
+        <!-- Switch Analysis Filter Structure -->
+        <div class="filters-section">
+            <div class="filter-group">
+                <label for="stocks-select">Select 2 Stocks for Switch Analysis:</label>
+                <div class="multi-select-container">
+                    <div class="multi-select-header" id="stocks-select">
+                        <span class="placeholder">Select exactly 2 stocks...</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="multi-select-dropdown" id="stocks-dropdown">
+                        <!-- Stock options will be populated by analysis4.js -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <label for="benchmark-select">Benchmark Stock:</label>
+                <select id="benchmark-select">
+                    <option value="">Select stocks first...</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="event-select">Switch Event:</label>
+                <select id="event-select">
+                    <option value="ath">All-Time High</option>
+                    <option value="52wh">52-Week High</option>
+                    <option value="52wl">52-Week Low</option>
+                    <option value="any">Any Event (ATH, 52WH, 52WL)</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="trading-cost">Trading Cost (%):</label>
+                <input type="number" id="trading-cost" value="0.5" min="0" max="10" step="0.1">
+            </div>
+
+            <div class="filter-group">
+                <label for="tax-rate">Tax Rate (%):</label>
+                <input type="number" id="tax-rate" value="12.5" min="0" max="50" step="0.5">
+            </div>
+
+            <div class="filter-group">
+                <label for="date-from">From Date:</label>
+                <input type="date" id="date-from" value="2005-04-01">
+            </div>
+
+            <div class="filter-group">
+                <label for="date-to">To Date:</label>
+                <input type="date" id="date-to" value="2025-03-31">
+            </div>
+
+            <button id="analyze-switch-btn" class="analyze-btn">Analyze Switch Strategy</button>
+        </div>
+
+        <div class="results-section">
+            <!-- Switch Strategy Overview -->
+            <div class="statistics-container">
+                <h3>Switch Strategy Performance</h3>
+                <div id="switch-summary-table"></div>
+            </div>
+
+            <!-- Portfolio Value Chart -->
+            <div class="chart-container">
+                <div class="chart-wrapper">
+                    <canvas id="portfolio-chart"></canvas>
+                </div>
+            </div>
+
+            <!-- Performance Comparison -->
+            <div class="statistics-container">
+                <h3>Strategy Comparison</h3>
+                <div id="comparison-table"></div>
+            </div>
+
+            <!-- Switch History -->
+            <div class="statistics-container">
+                <h3>Switch History</h3>
+                <div id="switch-history-table"></div>
+            </div>
+
+            <!-- Cost Analysis -->
+            <div class="statistics-container">
+                <h3>Cost Analysis</h3>
+                <div id="cost-analysis-table"></div>
+            </div>
+
+            <!-- Detailed Price Chart with Switch Points -->
+            <div class="price-chart-container">
+                <div class="chart-wrapper">
+                    <canvas id="price-chart-with-switches"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="loading-overlay" id="loading-overlay">
+            <div class="spinner"></div>
+            <p>Analyzing switch strategy...</p>
+        </div>
+    </div>
+
+    <!-- Modular JavaScript files -->
+    <script src="js/utils.js?v=20250127120000"></script>
+    <script src="js/dataLoader.js?v=20261212"></script>
+    <script src="js/dropdownSearch.js?v=20261212"></script>
+    <script src="js/filters.js?v=20261212"></script>
+    <script src="js/chartUtils.js?v=20250127120000"></script>
+    <script src="js/analysis4.js?v=20261212"></script>
+</body>
+</html> 

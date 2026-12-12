@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tracking Error Analysis - Stock Market Dashboard</title>
+    <link rel="stylesheet" href="css/styles.css?v=20261212">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.6.3/chart.umd.min.js"></script>
+    <script src="https://unpkg.com/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    
+    <!-- Modular JavaScript files (excluding filters) -->
+    <script src="js/utils.js?v=20250127120000"></script>
+    <script src="js/dataLoader.js?v=20261212"></script>
+    <script src="js/dropdownSearch.js?v=20261212"></script>
+    <script src="js/analysis3.js?v=20261212"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Stock Market Analysis Dashboard</h1>
+            <nav>
+                <a href="index.html">Returns Analysis</a>
+                <a href="analysis2.html">Risk Analysis</a>
+                <a href="analysis3.html" class="active">Tracking Error Analysis</a>
+                <a href="analysis4.html">Switch Analysis</a>
+                <a href="downloaddata.html">Download NAV Data</a>
+            </nav>
+        </header>
+
+        <!-- Direct Filter Structure (like index.html) -->
+        <div class="filters-section">
+            <div class="filter-group">
+                <label for="stocks-select">Select Stocks/Indices:</label>
+                <div class="multi-select-container">
+                    <div class="multi-select-header" id="stocks-select">
+                        <span class="placeholder">Select stocks/indices...</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="multi-select-dropdown" id="stocks-dropdown">
+                        <!-- Stock options will be populated by script -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <label for="benchmark-select">Benchmark Stock:</label>
+                <select id="benchmark-select" disabled>
+                    <option value="">Select benchmark...</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="interval-select">Return Interval:</label>
+                <select id="interval-select">
+                    <option value="daily" selected>Daily</option>
+                    <option value="weekly">Weekly</option>
+                    <option value="monthly">Monthly</option>
+                    <option value="yearly">Yearly</option>
+                    <option value="3yearly">3 Years</option>
+                    <option value="5yearly">5 Years</option>
+                    <option value="10yearly">10 Years</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="date-from">From Date:</label>
+                <input type="date" id="date-from" value="2015-01-01">
+            </div>
+
+            <div class="filter-group">
+                <label for="date-to">To Date:</label>
+                <input type="date" id="date-to" value="2023-12-31">
+            </div>
+
+            <button id="analyze-tracking-btn" class="analyze-btn" disabled>Analyze Tracking Error</button>
+        </div>
+
+        <div class="results-section">
+            <!-- Tracking Error Results -->
+            <div id="tracking-results" style="display: none;">
+                <div class="statistics-container">
+                    <h3 id="table-caption"></h3>
+                    <div id="tracking-stats-table"></div>
+                </div>
+                
+                <!-- Return Differences Chart -->
+                <div class="chart-container" style="margin-top: 30px;">
+                    <div class="chart-wrapper">
+                        <canvas id="differences-chart"></canvas>
+                    </div>
+                </div>
+                
+                <!-- Price Comparison Chart -->
+                <div class="chart-container" style="margin-top: 30px;">
+                    <div class="chart-wrapper">
+                        <canvas id="price-chart"></canvas>
+                    </div>
+                </div>
+                
+                <!-- Returns Comparison Chart -->
+                <div class="chart-container" style="margin-top: 30px;">
+                    <div class="chart-wrapper">
+                        <canvas id="returns-chart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="loading-overlay" id="loading-overlay">
+            <div class="spinner"></div>
+            <p>Loading data...</p>
+        </div>
+    </div>
+
+    <script>
+        // Initialize tracking error analysis when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeTrackingErrorAnalysis();
+        });
+    </script>
+</body>
+</html> 

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download Data - Mutual Fund NAV & Equity Data</title>
+    <link rel="stylesheet" href="css/styles.css?v=20261212">
+</head>
+<body>
+    <header>
+        <h1>📊 Stock Market Analysis Dashboard</h1>
+        <nav>
+            <a href="index.html">Returns Analysis</a>
+            <a href="analysis2.html">Risk Analysis</a>
+            <a href="analysis3.html">Tracking Error Analysis</a>
+            <a href="analysis4.html">Switch Analysis</a>
+            <a href="downloaddata.html" class="active">Download Data</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <!-- Mutual Fund NAV Data Section -->
+        <div class="section-header">
+            <h2>📈 Mutual Fund NAV Data</h2>
+        </div>
+        
+        <div class="filters-section">
+            <div class="filter-group">
+                <label for="schemeSearch">Select Mutual Fund Scheme:</label>
+                <div class="multi-select-container">
+                    <div class="multi-select-header">
+                        <input type="text" id="schemeSearch" placeholder="Search schemes..." class="scheme-search">
+                        <span class="dropdown-arrow">▼</span>
+                    </div>
+                    <div class="multi-select-dropdown" id="schemeDropdown">
+                        <!-- Dynamically populated with scheme options -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="filter-group">
+                <button class="download-btn" id="downloadBtn" disabled>Download NAV Data</button>
+            </div>
+        </div>
+        
+        <!-- Equity Data Section -->
+        <div class="section-header">
+            <h2>📊 Equity Historical Data</h2>
+        </div>
+        
+        <div class="filters-section">
+            <div class="filter-group">
+                <label for="stockSearch">Select Stock:</label>
+                <div class="multi-select-container">
+                    <div class="multi-select-header">
+                        <input type="text" id="stockSearch" placeholder="Search stocks by name or symbol..." class="scheme-search">
+                        <span class="dropdown-arrow">▼</span>
+                    </div>
+                    <div class="multi-select-dropdown" id="stockDropdown">
+                        <!-- Dynamically populated with stock options -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="filter-group">
+                <label for="fromDate">From Date:</label>
+                <input type="date" id="fromDate" class="date-input">
+            </div>
+            
+            <div class="filter-group">
+                <label for="toDate">To Date:</label>
+                <input type="date" id="toDate" class="date-input">
+            </div>
+            
+            <div class="filter-group">
+                <button class="download-btn" id="downloadEquityBtn" disabled>Download Equity Data</button>
+            </div>
+        </div>
+
+        <!-- Index Data Section -->
+        <div class="section-header">
+            <h2>📉 Index Historical Data</h2>
+        </div>
+
+        <div class="filters-section" id="indexSection">
+            <div class="filter-group">
+                <label for="indexSearch">Select Index:</label>
+                <div class="multi-select-container">
+                    <div class="multi-select-header">
+                        <input type="text" id="indexSearch" placeholder="Search indices by name or symbol..." class="scheme-search">
+                        <span class="dropdown-arrow">▼</span>
+                    </div>
+                    <div class="multi-select-dropdown" id="indexDropdown">
+                        <!-- Dynamically populated from data/NSE_Index.json -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <label for="indexFromDate">From Date:</label>
+                <input type="date" id="indexFromDate" class="date-input">
+            </div>
+
+            <div class="filter-group">
+                <label for="indexToDate">To Date:</label>
+                <input type="date" id="indexToDate" class="date-input">
+            </div>
+
+            <div class="filter-group">
+                <button class="download-btn" id="downloadIndexBtn" disabled>Download Index Data</button>
+            </div>
+        </div>
+
+        <div class="results-section">
+            <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+                <div class="loading-spinner"></div>
+                <p>Downloading data...</p>
+            </div>
+            
+            <div class="download-status" id="downloadStatus"></div>
+        </div>
+    </div>
+
+    <script src="js/utils.js?v=20250127150000"></script>
+    <script src="js/dataLoader.js?v=20261212"></script>
+    <script src="js/navDownloader.js?v=20250127150000"></script>
+    <script src="js/downloaddata.js?v=20261212"></script>
+</body>
+</html> 

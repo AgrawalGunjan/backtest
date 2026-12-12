@@ -1,0 +1,25 @@
+# data/ is NOT ignored: a git-connected Cloudflare Pages deploy serves only what is committed.
+
+# Personal Claude Code settings (.claude/launch.json stays shared)
+.claude/settings.local.json
+
+# Windows / macOS
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Editors
+.vscode/
+.idea/
+
+# Excel lock files, made while a CSV in data/ is open
+~$*
+
+# Python and Node
+__pycache__/
+node_modules/
+*.log
+
+# Local secrets, if ever added
+.env
+.env.*

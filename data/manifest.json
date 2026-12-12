@@ -1,0 +1,163 @@
+{
+  "ABSL-Flexi-Cap": [
+    "ABSL-Flexi-Cap-20130102-20150402.html",
+    "ABSL-Flexi-Cap-20150406-20200331.html",
+    "ABSL-Flexi-Cap-20200401-20250331.html"
+  ],
+  "Bandhan-Large-Midcap": [
+    "Bandhan_Large_Mid_Cap_Fund.json"
+  ],
+  "Bhandhan-SmallCap": [
+    "BANDHAN_SMALL_CAP_FUND.json"
+  ],
+  "Canara-LargeCap": [
+    "Canara-LargeCap-20130102-20150402.html",
+    "Canara-LargeCap-20150403-20200331.html",
+    "Canara-LargeCap-20200401-20250331.html",
+    "Canara-LargeCap-20250401-20300331.html",
+    "CANARA_ROBECO_LARGE_CAP_FUND.json"
+  ],
+  "Edelweiss-Nifty-MidCap150-Momentum-50": [
+    "Edelweiss-Nifty-MidCap150-Momentum-50-20221202-20250331.html",
+    "Edelweiss-Nifty-MidCap150-Momentum-50-20250401-20300331.html"
+  ],
+  "HDFC Bank": [
+    "HDFCBANK_2020-04-01_to_2021-03-31.json"
+  ],
+  "HDFC-MidCap": [
+    "HDFC_Mid_Cap_Fund_-_Growth_Option_-_Direct_Plan.json"
+  ],
+  "ICICI-India-Opportunities": [
+    "ICICI-India-Opportunities-20190116-20200331.html",
+    "ICICI-India-Opportunities-20200401-20250331.html"
+  ],
+  "ICICI-Large-MidCap": [
+    "ICICI_Large_Mid_Cap_Fund.json"
+  ],
+  "Kotak-Nifty-MidCap150-Momentum-50": [
+    "Kotak-Nifty-MidCap150-Momentum-50-20241011-20250331.html",
+    "Kotak-Nifty-MidCap150-Momentum-50-20250401-20300331.html"
+  ],
+  "Kotak-Nifty200-Momentum30": [
+    "Kotak_Nifty_200_Momentum_30_Index_Fund_-_Direct_Plan_-_Growth_Option.json"
+  ],
+  "Motilal-Midcap": [
+    "Motilal-MidCap-20140225-20150402.html",
+    "Motilal-MidCap-20150402-20200331.html",
+    "Motilal-MidCap-20200401-20250331.html",
+    "Motilal-MidCap-20250401-20300331.html"
+  ],
+  "Motilal-Nifty200-Momentum-30": [
+    "Motilal_Oswal_Nifty_200_Momentum_30_Index_Fund-Direct_Plan.json"
+  ],
+  "Nifty-200-Alpha-30": [
+    "NIFTY200 ALPHA 30_Historical_PR_01042005to31032015.csv",
+    "NIFTY200 ALPHA 30_Historical_PR_01042015to31032025.csv",
+    "NIFTY200 ALPHA 30_Historical_PR_01042025to31032030.csv"
+  ],
+  "Nifty-200-Momentum-30": [
+    "NIFTY200 MOMENTUM 30_Historical_PR_01042005to31032015.csv",
+    "NIFTY200 MOMENTUM 30_Historical_PR_01042015to31032025.csv",
+    "Nifty200Momentm30_Historical_PR_01012005to11122026.csv"
+  ],
+  "Nifty-500-Momentum-50": [
+    "NIFTY500 MOMENTUM 50_Historical_PR_01042005to28032025.csv",
+    "Nifty500Momentm50_Historical_PR_01012005to11122026.csv"
+  ],
+  "Nifty-500-Multicap-Momentum-Quality-50": [
+    "Nifty Multi MQ 50_Historical_PR_01012005to11122026.csv",
+    "NIFTY500 MULTICAP MOMENTUM QUALITY 50_Historical_PR_01042005to28032025.csv"
+  ],
+  "Nifty-Alpha-50": [
+    "NIFTY ALPHA 50_Historical_PR_01042005to31032015.csv",
+    "NIFTY ALPHA 50_Historical_PR_01042015to31032025.csv"
+  ],
+  "Nifty-Alpha-LowVolatility-30": [
+    "NIFTY ALPHA LOW-VOLATILITY 30_Historical_PR_01042005to31032006.csv",
+    "NIFTY ALPHA LOW-VOLATILITY 30_Historical_PR_01042006to31032007.csv",
+    "NIFTY ALPHA LOW-VOLATILITY 30_Historical_PR_01042007to31032008.csv",
+    "NIFTY ALPHA LOW-VOLATILITY 30_Historical_PR_01042008to31032009.csv",
+    "NIFTY ALPHA LOW-VOLATILITY 30_Historical_PR_01042009to31032010.csv",
+    "NIFTY ALPHA LOW-VOLATILITY 30_Historical_PR_01042010to31032011.csv",
+    "NIFTY ALPHA QUALITY LOW-VOLATILITY 30_Historical_PR_01042011to31032025.csv",
+    "NIFTY ALPHA QUALITY LOW-VOLATILITY 30_Historical_PR_01042025to31032030.csv"
+  ],
+  "Nifty-Midcap-Select": [
+    "NIFTY MIDCAP SELECT_Historical_PR_01042005to31032015.csv",
+    "NIFTY MIDCAP SELECT_Historical_PR_01042015to31032025.csv"
+  ],
+  "Nifty-Midcap100": [
+    "NIFTY MIDCAP 100_Historical_PR_01042005to31032015.csv",
+    "NIFTY MIDCAP 100_Historical_PR_01042015to31032025.csv"
+  ],
+  "Nifty-Midcap150": [
+    "NIFTY MIDCAP 150_Historical_PR_01042005to31032015.csv",
+    "NIFTY MIDCAP 150_Historical_PR_01042015to31032025.csv"
+  ],
+  "Nifty-Midcap150-Momentum-50": [
+    "NIFTY MIDCAP150 MOMENTUM 50_Historical_PR_01042005to31032006.csv",
+    "NIFTY MIDCAP150 MOMENTUM 50_Historical_PR_01042006to31032007.csv",
+    "NIFTY MIDCAP150 MOMENTUM 50_Historical_PR_01042007to31032008.csv",
+    "NIFTY MIDCAP150 MOMENTUM 50_Historical_PR_01042008to31032009.csv",
+    "NIFTY MIDCAP150 MOMENTUM 50_Historical_PR_01042009to31032010.csv",
+    "NIFTY MIDCAP150 MOMENTUM 50_Historical_PR_01042010to31032011.csv",
+    "NIFTY MIDCAP150 MOMENTUM 50_Historical_PR_01042011to31032025.csv",
+    "NIFTY MIDCAP150 MOMENTUM 50_Historical_PR_16052026to25112026.csv",
+    "NiftyM150Momntm50_Historical_PR_01012005to11122026.csv"
+  ],
+  "Nifty-MidSmallcap400-Momentum-Quality-100": [
+    "NIFTY MIDSMALLCAP400 MOMENTUM QUALITY 100_Historical_PR_01042005to28032025.csv",
+    "NiftyMS400 MQ 100_Historical_PR_01012005to11122026.csv"
+  ],
+  "Nifty-Next50": [
+    "NIFTY NEXT 50_Historical_PR_01042005to31032015.csv",
+    "NIFTY NEXT 50_Historical_PR_01042015to31032025.csv",
+    "NIFTY NEXT 50_Historical_PR_01042025to31052025.csv"
+  ],
+  "Nifty-SmallCap100": [
+    "NIFTY SMALLCAP 100_Historical_PR_01042005to31032015.csv",
+    "NIFTY SMALLCAP 100_Historical_PR_01042015to31032025.csv"
+  ],
+  "Nifty-SmallCap250": [
+    "NIFTY SMALLCAP 250_Historical_PR_01042005to31032015.csv",
+    "NIFTY SMALLCAP 250_Historical_PR_01042015to31032025.csv"
+  ],
+  "Nifty-Smallcap250-Momentum-Quality-100": [
+    "NIFTY SMALLCAP250 MOMENTUM QUALITY 100_Historical_PR_01042005to28032025.csv",
+    "NiftySml250MQ 100_Historical_PR_01012005to11122026.csv"
+  ],
+  "Nifty-Smallcap50": [
+    "NIFTY SMALLCAP 50_Historical_PR_01042005to31032015.csv",
+    "NIFTY SMALLCAP 50_Historical_PR_01042015to31032025.csv"
+  ],
+  "Nifty-Total-Market-Momentum-Quality-50": [
+    "Nifty TMMQ 50_Historical_PR_01012005to11122026.csv",
+    "NIFTY TOTAL MARKET MOMENTUM QUALITY 50_Historical_PR_01042005to30032026.csv"
+  ],
+  "Nifty50": [
+    "NIFTY 50_Historical_PR_01042005to31032015.csv",
+    "NIFTY 50_Historical_PR_01042015to31032025.csv",
+    "NIFTY 50_Historical_PR_01042025to31052025.csv"
+  ],
+  "Nippon-Alpha-LowVolatility-30": [
+    "Nippon-Alpha-LowVolatility-30-20220822-20250331.html",
+    "Nippon-Alpha-LowVolatility-30-20250401-20300331.html"
+  ],
+  "Nippon-GoldBees": [
+    "Nippon-GoldBees-20161107-20200331.html",
+    "Nippon-GoldBees-20200401-20250331.html"
+  ],
+  "PPFAS-FlexiCap": [
+    "Parag_Parikh_Flexi_Cap_Fund_-_Direct_Plan_-_Growth.json",
+    "PPFAS-FlexiCap-20130528-20150331.html",
+    "PPFAS-FlexiCap-20150401-20200327.html",
+    "PPFAS-FlexiCap-20200401-20250331.html",
+    "PPFAS-FlexiCap-20250401-20300331.html"
+  ],
+  "Quant-SmallCap": [
+    "quant_Small_Cap.json"
+  ],
+  "Tata-Nifty-MidCap150-Momentum-50": [
+    "Tata_Nifty_Midcap_150_Momentum_50_Index_Fund_-_Growth_-_Direct_Plan.json"
+  ]
+}

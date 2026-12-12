@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Market Analysis Dashboard</title>
+    <link rel="stylesheet" href="css/styles.css?v=20261212">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.6.3/chart.umd.min.js"></script>
+    <script src="https://unpkg.com/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Stock Market Analysis Dashboard</h1>
+            <nav>
+                <a href="index.html" class="active">Returns Analysis</a>
+                <a href="analysis2.html">Risk Analysis</a>
+                <a href="analysis3.html">Tracking Error Analysis</a>
+                <a href="analysis4.html">Switch Analysis</a>
+                <a href="downloaddata.html">Download NAV Data</a>
+            </nav>
+        </header>
+
+        <!-- Original Filter Structure -->
+        <div class="filters-section">
+            <div class="filter-group">
+                <label for="stocks-select">Select Stocks/Indices:</label>
+                <div class="multi-select-container">
+                    <div class="multi-select-header" id="stocks-select">
+                        <span class="placeholder">Select stocks/indices...</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="multi-select-dropdown" id="stocks-dropdown">
+                        <!-- Stock options will be populated by script.js -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <label for="interval-select">Return Interval:</label>
+                <select id="interval-select">
+                    <option value="daily">Daily</option>
+                    <option value="weekly">Weekly</option>
+                    <option value="monthly" selected>Monthly</option>
+                    <option value="yearly">Yearly</option>
+                    <option value="3yearly">3 Years</option>
+                    <option value="5yearly">5 Years</option>
+                    <option value="10yearly">10 Years</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="date-from">From Date:</label>
+                <input type="date" id="date-from" value="2015-01-01">
+            </div>
+
+            <div class="filter-group">
+                <label for="date-to">To Date:</label>
+                <input type="date" id="date-to" value="2023-12-31">
+            </div>
+
+            <button id="analyze-btn" class="analyze-btn">Analyze Returns</button>
+        </div>
+
+        <div class="results-section">
+            <div class="chart-container">
+                <div class="filter-info" id="chart-filter-info" style="display: none;"></div>
+                <div class="chart-wrapper">
+                    <canvas id="returns-chart"></canvas>
+                </div>
+            </div>
+            
+            <div class="statistics-container">
+                <div class="filter-info" id="stats-filter-info" style="display: none;"></div>
+                <h3 id="stats-title">Performance Statistics</h3>
+                <div id="stats-table"></div>
+            </div>
+            
+            <div class="statistics-container">
+                <h3>All-Time High Performance Statistics</h3>
+                <div id="all-time-high-stats-table"></div>
+            </div>
+            
+            <div class="statistics-container">
+                <h3>52-Week High Performance Statistics</h3>
+                <div id="week52-high-stats-table"></div>
+            </div>
+            
+            <div class="statistics-container">
+                <h3>52-Week Low Performance Statistics</h3>
+                <div id="week52-low-stats-table"></div>
+            </div>
+            
+            <div class="price-chart-container">
+                <div class="filter-info" id="price-chart-filter-info" style="display: none;"></div>
+                <div class="chart-wrapper">
+                    <canvas id="price-chart"></canvas>
+                </div>
+            </div>
+            
+            <div class="details-container">
+                <div class="details-header">
+                    <h3>Detailed Returns Data</h3>
+                    <div class="details-filter">
+                        <label for="details-stock-select">Show details for:</label>
+                        <select id="details-stock-select">
+                            <option value="">Select a stock...</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="details-table-container" style="display: none;">
+                    <div class="table-controls">
+                        <div class="table-controls-row">
+                            <div class="control-group">
+                                <label for="table-search">Search:</label>
+                                <input type="text" id="table-search" placeholder="Search in table...">
+                            </div>
+                            <div class="control-group">
+                                <label for="return-filter">Return Filter:</label>
+                                <select id="return-filter">
+                                    <option value="all">All Returns</option>
+                                    <option value="positive">Positive Only</option>
+                                    <option value="negative">Negative Only</option>
+                                </select>
+                            </div>
+                            <div class="control-group">
+                                <label for="event-filter">Price Events:</label>
+                                <select id="event-filter">
+                                    <option value="all">All Days</option>
+                                    <option value="ath">All Time High</option>
+                                    <option value="52wh">52 Week High</option>
+                                    <option value="52wl">52 Week Low</option>
+                                    <option value="any-event">Any Event</option>
+                                    <option value="highest-return">Highest Return Days</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="table-controls-row">
+                            <div class="control-group">
+                                <label for="rows-per-page">Rows per page:</label>
+                                <select id="rows-per-page">
+                                    <option value="25">25</option>
+                                    <option value="50" selected>50</option>
+                                    <option value="100">100</option>
+                                    <option value="250">250</option>
+                                    <option value="all">All</option>
+                                </select>
+                            </div>
+                            <div class="table-info">
+                                <span id="table-info-text">Showing 0 of 0 rows</span>
+                            </div>
+                            <div class="pagination-controls">
+                                <button id="first-page" class="pagination-btn">First</button>
+                                <button id="prev-page" class="pagination-btn">Previous</button>
+                                <span id="page-info">Page 1 of 1</span>
+                                <button id="next-page" class="pagination-btn">Next</button>
+                                <button id="last-page" class="pagination-btn">Last</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="details-table"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="loading-overlay" id="loading-overlay">
+            <div class="spinner"></div>
+            <p>Loading data...</p>
+        </div>
+    </div>
+
+    <!-- Original Script.js -->
+    <script src="js/dropdownSearch.js?v=20261212"></script>
+    <script src="script.js?v=20261212"></script>
+</body>
+</html> 
