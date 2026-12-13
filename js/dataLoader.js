@@ -1,126 +1,5 @@
 // Data loading and parsing module
 
-// Stock data configuration
-const knownFoldersWithFiles = {
-    'Nifty50': [
-        'NIFTY 50_Historical_PR_01042005to31032015.csv',
-        'NIFTY 50_Historical_PR_01042015to31032025.csv'
-    ],
-    'Nifty-Alpha-LowVolatility-30': [
-        'NIFTY ALPHA QUALITY LOW-VOLATILITY 30_Historical_PR_01042025to31032030.csv',
-        'NIFTY ALPHA QUALITY LOW-VOLATILITY 30_Historical_PR_01042011to31032025.csv',
-        'NIFTY ALPHA LOW-VOLATILITY 30_Historical_PR_01042010to31032011.csv',
-        'NIFTY ALPHA LOW-VOLATILITY 30_Historical_PR_01042009to31032010.csv',
-        'NIFTY ALPHA LOW-VOLATILITY 30_Historical_PR_01042008to31032009.csv',
-        'NIFTY ALPHA LOW-VOLATILITY 30_Historical_PR_01042007to31032008.csv',
-        'NIFTY ALPHA LOW-VOLATILITY 30_Historical_PR_01042006to31032007.csv',
-        'NIFTY ALPHA LOW-VOLATILITY 30_Historical_PR_01042005to31032006.csv'
-    ],
-    'Nippon-Alpha-LowVolatility-30': [
-        'Nippon-Alpha-LowVolatility-30-20250401-20300331.html',
-        'Nippon-Alpha-LowVolatility-30-20220822-20250331.html'
-    ],
-    'Tata-Nifty-MidCap150-Momentum-50': [
-        'Tata-Nifty-MidCap150-Momentum-50-20250401-20300331.html',
-        'Tata-Nifty-MidCap150-Momentum-50-20221031-20250331.html'
-    ],
-    'Motilal-Midcap': [
-        'Motilal-MidCap-20250401-20300331.html',
-        'Motilal-MidCap-20140225-20150402.html',
-        'Motilal-MidCap-20150402-20200331.html',
-        'Motilal-MidCap-20200401-20250331.html'
-    ],
-    'PPFAS-FlexiCap': [
-        'PPFAS-FlexiCap-20250401-20300331.html',
-        'PPFAS-FlexiCap-20130528-20150331.html',
-        'PPFAS-FlexiCap-20150401-20200327.html',
-        'PPFAS-FlexiCap-20200401-20250331.html'
-    ],
-    'Nifty-Midcap150-Momentum-50': [
-        'NIFTY MIDCAP150 MOMENTUM 50_Historical_PR_01042011to31032025.csv',
-        'NIFTY MIDCAP150 MOMENTUM 50_Historical_PR_01042010to31032011.csv',
-        'NIFTY MIDCAP150 MOMENTUM 50_Historical_PR_01042009to31032010.csv',
-        'NIFTY MIDCAP150 MOMENTUM 50_Historical_PR_01042008to31032009.csv',
-        'NIFTY MIDCAP150 MOMENTUM 50_Historical_PR_01042007to31032008.csv',
-        'NIFTY MIDCAP150 MOMENTUM 50_Historical_PR_01042006to31032007.csv',
-        'NIFTY MIDCAP150 MOMENTUM 50_Historical_PR_01042005to31032006.csv',
-        'NIFTY MIDCAP150 MOMENTUM 50_Historical_PR_16052026to25112026.csv',
-        'NiftyM150Momntm50_Historical_PR_01012005to11122026.csv'
-    ],
-    'Nifty-Next50': [
-        'NIFTY NEXT 50_Historical_PR_01042005to31032015.csv',
-        'NIFTY NEXT 50_Historical_PR_01042015to31032025.csv'
-    ],
-    'Nifty-Midcap150': [
-        'NIFTY MIDCAP 150_Historical_PR_01042005to31032015.csv',
-        'NIFTY MIDCAP 150_Historical_PR_01042015to31032025.csv'
-    ],
-    'Nifty-200-Alpha-30': [
-        'NIFTY200 ALPHA 30_Historical_PR_01042005to31032015.csv',
-        'NIFTY200 ALPHA 30_Historical_PR_01042015to31032025.csv'
-    ],
-    'Nifty-200-Momentum-30': [
-        'NIFTY200 MOMENTUM 30_Historical_PR_01042015to31032025.csv',
-        'NIFTY200 MOMENTUM 30_Historical_PR_01042005to31032015.csv',
-        'Nifty200Momentm30_Historical_PR_01012005to11122026.csv'
-    ],
-    'Nifty-500-Momentum-50': ['NIFTY500 MOMENTUM 50_Historical_PR_01042005to28032025.csv', 'Nifty500Momentm50_Historical_PR_01012005to11122026.csv'],
-    'Nifty-MidSmallcap400-Momentum-Quality-100': ['NIFTY MIDSMALLCAP400 MOMENTUM QUALITY 100_Historical_PR_01042005to28032025.csv', 'NiftyMS400 MQ 100_Historical_PR_01012005to11122026.csv'],
-    'Nifty-Smallcap250-Momentum-Quality-100': ['NIFTY SMALLCAP250 MOMENTUM QUALITY 100_Historical_PR_01042005to28032025.csv', 'NiftySml250MQ 100_Historical_PR_01012005to11122026.csv'],
-    'Nifty-500-Multicap-Momentum-Quality-50': ['NIFTY500 MULTICAP MOMENTUM QUALITY 50_Historical_PR_01042005to28032025.csv', 'Nifty Multi MQ 50_Historical_PR_01012005to11122026.csv'],
-    'Nifty-Total-Market-Momentum-Quality-50': ['NIFTY TOTAL MARKET MOMENTUM QUALITY 50_Historical_PR_01042005to30032026.csv', 'Nifty TMMQ 50_Historical_PR_01012005to11122026.csv'],
-    'Nifty-Alpha-50': [
-        'NIFTY ALPHA 50_Historical_PR_01042005to31032015.csv',
-        'NIFTY ALPHA 50_Historical_PR_01042015to31032025.csv'
-    ],
-    'Nifty-SmallCap250': [
-        'NIFTY SMALLCAP 250_Historical_PR_01042005to31032015.csv',
-        'NIFTY SMALLCAP 250_Historical_PR_01042015to31032025.csv'
-    ],
-    'Nifty-Smallcap50': [
-        'NIFTY SMALLCAP 50_Historical_PR_01042005to31032015.csv',
-        'NIFTY SMALLCAP 50_Historical_PR_01042015to31032025.csv'
-    ],
-    'Nifty-SmallCap100': [
-        'NIFTY SMALLCAP 100_Historical_PR_01042005to31032015.csv',
-        'NIFTY SMALLCAP 100_Historical_PR_01042015to31032025.csv'
-    ],
-    'Nifty-Midcap-Select': [
-        'NIFTY MIDCAP SELECT_Historical_PR_01042005to31032015.csv',
-        'NIFTY MIDCAP SELECT_Historical_PR_01042015to31032025.csv'
-    ],
-    'Nifty-Midcap100': [
-        'NIFTY MIDCAP 100_Historical_PR_01042005to31032015.csv',
-        'NIFTY MIDCAP 100_Historical_PR_01042015to31032025.csv'
-    ],
-    'Edelweiss-Nifty-MidCap150-Momentum-50': [
-        'Edelweiss-Nifty-MidCap150-Momentum-50-20221202-20250331.html',
-        'Edelweiss-Nifty-MidCap150-Momentum-50-20250401-20300331.html'
-    ],
-    'Kotak-Nifty-MidCap150-Momentum-50': [
-        'Kotak-Nifty-MidCap150-Momentum-50-20241011-20250331.html',
-        'Kotak-Nifty-MidCap150-Momentum-50-20250401-20300331.html'
-    ],
-    'Nippon-GoldBees': [
-        'Nippon-GoldBees-20161107-20200331.html',
-        'Nippon-GoldBees-20200401-20250331.html'
-    ],
-    'HDFC-MidCap': [
-        'HDFC-MidCap-20150406-20200331.html',
-        'HDFC-MidCap-20100402-20150401.html',
-        'HDFC-MidCap-20070705-20100401.html',
-        'HDFC-MidCap-20200401-20250331.html'
-    ],
-    'ABSL-Flexi-Cap': [
-        'ABSL-Flexi-Cap-20130102-20150402.html',
-        'ABSL-Flexi-Cap-20150406-20200331.html',
-        'ABSL-Flexi-Cap-20200401-20250331.html'
-    ],
-	'ICICI-Large-MidCap':[
-		'ICICI_Large_Mid_Cap_Fund.json'
-	]
-};
-
 // Stock splits configuration
 // Format: stockId -> array of split objects
 // Each split object has: date, ratio, type
@@ -280,21 +159,19 @@ async function discoverDataFiles() {
         // First, get the list of folders in the data directory
         const foldersResponse = await fetch('data/');
         if (!foldersResponse.ok) {
-            throw new Error('Could not access data directory');
+            throw new Error('the server does not list the data folder');
         }
         // Parse the directory listing (assuming it returns HTML with links)
         const foldersText = await foldersResponse.text();
         // IIS-compatible regex, case-insensitive
         const folderMatches = foldersText.match(/href="([^\"]+\/)"/gi);
         if (!folderMatches) {
-            console.warn('No folders found in data directory');
-            // Debug: print a snippet of the HTML to help diagnose
-            console.log('Directory listing HTML snippet:', foldersText.substring(0, 1000));
-            return discoveredStocks;
+            throw new Error('the data folder listing has no folders');
         }
         // Extract folder names, filter out parent/self references and 'Parent Directory'
         const folders = folderMatches
-            .map(match => match.match(/href="([^\"]+\/)"/i)[1])
+            // Listing links are URL-encoded ("HDFC%20Bank/"); keep the real names, as in manifest.json
+            .map(match => decodeURIComponent(match.match(/href="([^\"]+\/)"/i)[1]))
             .filter(folder =>
                 folder !== '../' &&
                 folder !== './' &&
@@ -324,7 +201,7 @@ async function discoverDataFiles() {
                 }
                 // Extract file names from href attributes
                 const files = fileMatches
-                    .map(match => match.match(/href="([^\"]+\.(csv|html|json))"/i)[1])
+                    .map(match => decodeURIComponent(match.match(/href="([^\"]+\.(csv|html|json))"/i)[1]))
                     .filter(file => !file.startsWith('../') && !file.startsWith('./'));
                 console.log(`Found ${files.length} files in ${folder}:`, files);
                 // Create display name from folder name
@@ -347,55 +224,9 @@ async function discoverDataFiles() {
             }
         }
     } catch (error) {
-        console.error('Error discovering data files:', error);
-        // Fallback to the original hardcoded method if dynamic discovery fails
-        console.log('Falling back to hardcoded folder list...');
-        return await discoverDataFilesFallback();
+        // No hard-coded list to fall back on: data/manifest.json is the list for the deployed site
+        throw new Error(`No list of data files: data/manifest.json is missing (run "node build-lists.mjs") and ${error.message}`);
     }
-    return discoveredStocks;
-}
-
-// Fallback function using the original hardcoded approach
-async function discoverDataFilesFallback() {
-    const discoveredStocks = [];
-    
-    // Check each known folder and its files
-    for (const [folder, fileList] of Object.entries(knownFoldersWithFiles)) {
-        const availableFiles = [];
-        
-        // Test each file to see if it exists
-        for (const fileName of fileList) {
-            try {
-                const response = await fetch(`data/${folder}/${fileName}`, { method: 'HEAD' });
-                if (response.ok) {
-                    availableFiles.push(fileName);
-                }
-            } catch (error) {
-                console.log(`File ${folder}/${fileName} not found, skipping`);
-            }
-        }
-        
-        // If we found any files for this folder, add it as a stock option
-        if (availableFiles.length > 0) {
-            const displayName = folder
-                .replace(/^Nifty-?/, 'NIFTY ')
-                .replace(/-/g, ' ')
-                .replace(/([a-z])([A-Z])/g, '$1 $2')
-                .replace(/(\d+)/g, ' $1')
-                .trim()
-                .toUpperCase();
-            
-            const stockId = folder.toLowerCase().replace(/[^a-z0-9]/g, '-');
-            
-            discoveredStocks.push({
-                id: stockId,
-                name: displayName,
-                folder: folder,
-                files: availableFiles
-            });
-        }
-    }
-    
     return discoveredStocks;
 }
 

@@ -271,7 +271,7 @@ function calculateRiskMetrics(stocks, interval) {
     });
 }
 
-// Calculate returns for a single stock (reusing logic from analysis1.js)
+// Calculate returns for a single stock: consecutive periods, end dates from js/utils.js
 function calculateReturnsForStock(data, interval) {
     if (!data || data.length < 2) {
         return [];

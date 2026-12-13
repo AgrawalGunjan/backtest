@@ -8,14 +8,14 @@ This project has been restructured into a **modular architecture** to enable eas
 Analysis/
 ├── index.html              # Returns Analysis page
 ├── analysis2.html           # Risk Analysis page  
+├── script.js               # Returns analysis specific logic
 ├── css/
 │   └── styles.css          # Shared stylesheets
 ├── js/                     # Modular JavaScript files
-│   ├── utils.js            # Utility functions (date parsing, loading, etc.)
-│   ├── dataLoader.js       # Data loading & parsing (CSV/HTML/Excel)
+│   ├── utils.js            # Utility functions (date parsing, period end dates, loading, etc.)
+│   ├── dataLoader.js       # Data loading & parsing (CSV/HTML/JSON/Excel), stock splits
 │   ├── filters.js          # Filter components & logic
 │   ├── chartUtils.js       # Chart creation & management
-│   ├── analysis1.js        # Returns analysis specific logic
 │   └── analysis2.js        # Risk analysis specific logic
 └── data/                   # Data files (unchanged)
 ```

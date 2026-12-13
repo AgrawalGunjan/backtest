@@ -62,9 +62,9 @@ function getIntervalDisplayName(interval) {
         'weekly': 'Weekly', 
         'monthly': 'Monthly',
         'yearly': 'Yearly',
-        '3yearly': '3-Yearly',
-        '5yearly': '5-Yearly',
-        '10yearly': '10-Yearly'
+        '3yearly': '3-Year',
+        '5yearly': '5-Year',
+        '10yearly': '10-Year'
     };
     return intervalNames[interval] || interval;
 }
@@ -102,49 +102,23 @@ function getTargetEndDate(startDate, interval) {
     return endDate;
 }
 
-// Find nearest end date in data
+// End of a period that starts at data[startIndex] (one rule on every page):
+// the last trading day on or before targetEndDate; if no trading day falls inside the period
+// (Daily from a Friday or before a holiday), the next trading day.
+// Returns { index, date }, index -1 when there is no later data.
 function findNearestEndDate(data, targetEndDate, startIndex) {
-    let nearestIndex = -1;
-    let nearestDate = null;
-    let minDiff = Infinity;
-    
-    for (let i = startIndex + 1; i < data.length; i++) {
-        const currentDate = data[i].date;
-        const diff = Math.abs(currentDate - targetEndDate);
-        
-        if (diff < minDiff) {
-            minDiff = diff;
-            nearestIndex = i;
-            nearestDate = currentDate;
-        }
-        
-        if (currentDate >= targetEndDate) {
-            break;
-        }
+    let index = startIndex + 1 < data.length ? startIndex + 1 : -1;
+    for (let i = startIndex + 2; i < data.length && data[i].date <= targetEndDate; i++) {
+        index = i;
     }
-    
-    return { index: nearestIndex, date: nearestDate };
+    return { index: index, date: index === -1 ? null : data[index].date };
 }
 
-// Find nearest end date in full data
+// Same rule for a period that starts on startDate; returns the end data point, or null.
 function findNearestEndDateInFullData(data, targetEndDate, startDate) {
-    let nearestDate = null;
-    let minDiff = Infinity;
-    
-    for (const item of data) {
-        if (item.date > startDate) {
-            const diff = Math.abs(item.date - targetEndDate);
-            if (diff < minDiff) {
-                minDiff = diff;
-                nearestDate = item.date;
-            }
-            if (item.date >= targetEndDate) {
-                break;
-            }
-        }
-    }
-    
-    return nearestDate;
+    const next = data.findIndex(item => item.date > startDate);
+    if (next === -1) return null;
+    return data[findNearestEndDate(data, targetEndDate, next - 1).index];
 }
 
 // Show loading overlay
