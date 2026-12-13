@@ -28,10 +28,12 @@ class NAVDownloader {
     }
 
     async fetchNAVData(schemeCode) {
-        const url = `${this.apiBaseUrl}${schemeCode}`;
-        
+        // mfapi's server cache can return a copy without the CORS header, which the browser then blocks;
+        // a fresh request (unique query) always carries "Access-Control-Allow-Origin: *"
+        const url = `${this.apiBaseUrl}${schemeCode}?t=${Date.now()}`;
+
         console.log(`Fetching NAV data from: ${url}`);
-        
+
         const response = await fetch(url);
         
         if (!response.ok) {

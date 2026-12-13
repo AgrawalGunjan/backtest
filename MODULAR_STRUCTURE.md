@@ -14,6 +14,7 @@ Analysis/
 ├── js/                     # Modular JavaScript files
 │   ├── utils.js            # Utility functions (date parsing, period end dates, loading, etc.)
 │   ├── dataLoader.js       # Data loading & parsing (CSV/HTML/JSON/Excel), stock splits
+│   ├── priceMovementChart.js # Price movement chart (% change, one hover for all lines) on Returns and Tracking Error
 │   ├── filters.js          # Filter components & logic
 │   ├── chartUtils.js       # Chart creation & management
 │   └── analysis2.js        # Risk analysis specific logic

@@ -354,8 +354,8 @@ class DownloadDataManager {
         this.showStatus('Downloading NAV data...', 'info');
 
         try {
-            await this.navDownloader.downloadNAVData(this.selectedScheme.schemeCode, this.selectedScheme.schemeName);
-            this.showStatus('NAV data downloaded successfully!', 'success');
+            const result = await this.navDownloader.downloadNAVData(this.selectedScheme.schemeCode, this.selectedScheme.schemeName);
+            this.showStatus(result.success ? 'NAV data downloaded successfully!' : result.message, result.success ? 'success' : 'error');
         } catch (error) {
             console.error('Download failed:', error);
             this.showStatus(`Download failed: ${error.message}`, 'error');

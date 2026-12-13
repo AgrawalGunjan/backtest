@@ -32,7 +32,8 @@ check for a newer file on every visit, so edits show up on the next page load.
 index.html, analysis2-4.html, downloaddata.html   the pages
 script.js            the Returns page
 js/                  shared code used by every page (dataLoader.js: finding, reading and merging data files;
-                     utils.js: dates and period end dates) and the other pages' code (analysis2-4.js, filters.js, ...)
+                     utils.js: dates and period end dates; priceMovementChart.js: the price movement chart on
+                     Returns and Tracking Error) and the other pages' code (analysis2-4.js, filters.js, ...)
 css/styles.css       shared styles
 data/                price files, one folder per index / fund / stock, plus the lists below
 build-lists.mjs      rebuilds the lists in data/ (run with Node)
@@ -70,6 +71,12 @@ fund JSON (`"data": [{ "date", "nav" }]`). Stock splits are adjusted from the `s
 A return period (a day, a month, 3 years…) ends on the last trading day on or before its end date, on every page.
 For Daily, when no trading day falls inside the period (from a Friday or before a holiday), it ends on the next
 trading day.
+
+The price movement chart (Returns and Tracking Error) shows each item's % change in price from its first day between
+From and To, using every trading day whatever the Return Interval. An item whose data starts later joins at the level
+of the highest line that day and then moves with its own price; a note under the chart title says which line it joined.
+Hovering shows every line's own % change since its start and its price; when an item has no price that day (a fund
+holiday), it shows the last price and that price's date. On Tracking Error the chart covers only the days both have, like the statistics, so both lines start and end together.
 
 ## Adding or updating data
 

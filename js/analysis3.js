@@ -38,8 +38,7 @@ async function initializeTrackingErrorAnalysis() {
         // Initialize chart
         initializeDifferencesChart();
         
-        // Initialize additional charts
-        initializePriceChart();
+        // Initialize additional charts (the price chart is drawn by js/priceMovementChart.js on each run)
         initializeReturnsChart();
         
         // Restore saved filter values
@@ -398,8 +397,12 @@ async function analyzeTrackingError() {
         // Display differences chart
         displayDifferencesChart(alignedData, fundStock.name, benchmarkStock.name);
         
-        // Display price comparison chart
-        displayPriceChart(alignedData, fundStock.name, benchmarkStock.name);
+        // Price movement over the days both have (like the stats): both start at 0% together and end together
+        const priceChartEnd = new Date(Math.min(toDate, fundData[fundData.length - 1].date, benchmarkData[benchmarkData.length - 1].date));
+        priceChart = drawPriceMovementChart(document.getElementById('price-chart'), [
+            { name: fundStock.name, color: '#667eea', data: fundData },
+            { name: benchmarkStock.name, color: '#f56565', data: benchmarkData }
+        ], alignedData.fundReturns[0].date, priceChartEnd);
         
         // Display returns comparison chart
         displayReturnsChart(alignedData, fundStock.name, benchmarkStock.name);
@@ -700,78 +703,6 @@ function displayDifferencesChart(alignedData, fundName, benchmarkName) {
     differencesChart.update();
 }
 
-// Display price comparison chart
-function displayPriceChart(alignedData, fundName, benchmarkName) {
-    if (!priceChart) {
-        console.error('Price chart not initialized');
-        return;
-    }
-
-    // Get raw price data
-    const fundPrices = alignedData.fundReturns.map(item => item.close);
-    const benchmarkPrices = alignedData.benchmarkReturns.map(item => item.close);
-    
-    // Normalize all prices to start at 1000 for easy comparison
-    const fundStartPrice = fundPrices[0];
-    const benchmarkStartPrice = benchmarkPrices[0];
-    
-    // Apply normalization - all start at 1000
-    const normalizedFundData = alignedData.fundReturns.map(item => ({
-        x: item.date,
-        y: (item.close / fundStartPrice) * 1000,
-        original: item.close
-    }));
-
-    const normalizedBenchmarkData = alignedData.benchmarkReturns.map(item => ({
-        x: item.date,
-        y: (item.close / benchmarkStartPrice) * 1000,
-        original: item.close
-    }));
-
-    // Create labels showing the normalization
-    const fundLabel = `${fundName} (Start: ${fundStartPrice.toFixed(2)})`;
-    const benchmarkLabel = `${benchmarkName} (Start: ${benchmarkStartPrice.toFixed(2)})`;
-
-    // Update chart
-    priceChart.data.datasets = [
-        {
-            label: fundLabel,
-            data: normalizedFundData,
-            borderColor: '#667eea',
-            backgroundColor: 'rgba(102, 126, 234, 0.1)',
-            fill: false,
-            tension: 0.1
-        },
-        {
-            label: benchmarkLabel,
-            data: normalizedBenchmarkData,
-            borderColor: '#f56565',
-            backgroundColor: 'rgba(245, 101, 101, 0.1)',
-            fill: false,
-            tension: 0.1
-        }
-    ];
-
-    // Update chart options for single y-axis (since we normalized)
-    priceChart.options.scales.y1.display = false;
-    priceChart.options.scales.y.title.text = 'Normalized Price (Base: 1000)';
-    
-    // Update tooltip to show both normalized and original values
-    priceChart.options.plugins.tooltip = {
-        callbacks: {
-            label: function(context) {
-                const dataPoint = context.raw;
-                const normalizedValue = dataPoint.y.toFixed(2);
-                const originalValue = dataPoint.original.toFixed(2);
-                return `${context.dataset.label}: ${normalizedValue} (Original: ${originalValue})`;
-            }
-        }
-    };
-
-    priceChart.options.plugins.title.text = `Price Performance Comparison (Baseline: 1000)`;
-    priceChart.update();
-}
-
 // Display returns comparison chart
 function displayReturnsChart(alignedData, fundName, benchmarkName) {
     if (!returnsChart) {
@@ -962,82 +893,6 @@ function initializeReturnsChart() {
                         display: true,
                         text: 'Return (%)'
                     }
-                }
-            },
-            elements: {
-                point: {
-                    radius: 1,
-                    hoverRadius: 3
-                },
-                line: {
-                    borderWidth: 2
-                }
-            }
-        }
-    });
-}
-
-// Initialize price comparison chart
-function initializePriceChart() {
-    const ctx = document.getElementById('price-chart');
-    if (!ctx) {
-        console.error('Price chart canvas not found');
-        return;
-    }
-
-    priceChart = new Chart(ctx, {
-        type: 'line',
-        data: {
-            datasets: []
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-                title: {
-                    display: true,
-                    text: 'Price Comparison',
-                    font: { size: 16, weight: 'bold' }
-                },
-                legend: {
-                    display: true,
-                    position: 'top'
-                }
-            },
-            scales: {
-                x: {
-                    type: 'time',
-                    time: {
-                        unit: 'month',
-                        displayFormats: {
-                            month: 'MMM yyyy'
-                        }
-                    },
-                    title: {
-                        display: true,
-                        text: 'Date'
-                    }
-                },
-                y: {
-                    type: 'linear',
-                    display: true,
-                    position: 'left',
-                    title: {
-                        display: true,
-                        text: 'Price'
-                    }
-                },
-                y1: {
-                    type: 'linear',
-                    display: true,
-                    position: 'right',
-                    title: {
-                        display: true,
-                        text: 'Price (Right Scale)'
-                    },
-                    grid: {
-                        drawOnChartArea: false,
-                    },
                 }
             },
             elements: {

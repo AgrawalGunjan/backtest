@@ -1,7 +1,6 @@
 // Global variables
 let stockData = {};
 let chart = null;
-let priceChartInstance = null;
 let selectedStocks = [];
 let availableStocks = []; // Will be populated dynamically
 let detailedReturnsData = {}; // Store detailed returns for each stock
@@ -9,6 +8,12 @@ let detailedReturnsData = {}; // Store detailed returns for each stock
 // Configuration for High detection with allowance
 const ATH_ALLOWANCE_PERCENT = 0;        // 0% allowance for All-Time High (strict mode)
 const WEEK52_ALLOWANCE_PERCENT = 20;     // 0% allowance for 52-Week High & Low (strict mode)
+
+// Line colours, in selection order; the returns and price charts use the same colour per item
+const SERIES_COLORS = [
+    '#667eea', '#764ba2', '#f093fb', '#f5576c',
+    '#4facfe', '#00f2fe', '#43e97b', '#38f9d7'
+];
 
 
 // DOM elements
@@ -1021,12 +1026,9 @@ function createChart(datasets) {
     }
     
     const ctx = canvas.getContext('2d');
-    
-    const colors = [
-        '#667eea', '#764ba2', '#f093fb', '#f5576c',
-        '#4facfe', '#00f2fe', '#43e97b', '#38f9d7'
-    ];
-    
+
+    const colors = SERIES_COLORS;
+
     const chartDatasets = datasets.map((dataset, index) => ({
         label: dataset.name,
         data: dataset.data.map(point => ({
@@ -1096,152 +1098,6 @@ function createChart(datasets) {
         }
     });
 }
-
-function createPriceChart(datasets) {
-    // Properly destroy existing price chart and clean up
-    if (priceChartInstance) {
-        priceChartInstance.destroy();
-        priceChartInstance = null;
-    }
-    
-    // Clear any existing Chart.js instances on this canvas
-    const canvas = document.getElementById('price-chart');
-    const existingChart = Chart.getChart(canvas);
-    if (existingChart) {
-        existingChart.destroy();
-    }
-    
-    const ctx = canvas.getContext('2d');
-    
-    const colors = [
-        '#667eea', '#764ba2', '#f093fb', '#f5576c',
-        '#4facfe', '#00f2fe', '#43e97b', '#38f9d7'
-    ];
-    
-    // Calculate average price for each dataset to determine axis assignment
-    const datasetPrices = datasets.map(dataset => {
-        const prices = dataset.data.map(point => point.close);
-        const avgPrice = prices.reduce((a, b) => a + b, 0) / prices.length;
-        const maxPrice = Math.max(...prices);
-        return { dataset, avgPrice, maxPrice };
-    });
-    
-    // Sort by average price to separate high and low priced stocks
-    datasetPrices.sort((a, b) => a.avgPrice - b.avgPrice);
-    
-    // Split datasets into two groups for dual axes
-    const midpoint = Math.floor(datasetPrices.length / 2);
-    const leftAxisDatasets = datasetPrices.slice(0, midpoint);
-    const rightAxisDatasets = datasetPrices.slice(midpoint);
-    
-    // If there's a significant price difference, use dual axes
-    const minAvgPrice = datasetPrices[0].avgPrice;
-    const maxAvgPrice = datasetPrices[datasetPrices.length - 1].avgPrice;
-    const useDualAxis = (maxAvgPrice / minAvgPrice) > 10; // Use dual axis if 10x difference
-    
-    const priceDatasets = datasets.map((dataset, index) => {
-        const isRightAxis = useDualAxis && rightAxisDatasets.some(d => d.dataset === dataset);
-        
-        return {
-            label: dataset.name,
-            data: dataset.data.map(point => ({
-                x: point.date,
-                y: point.close // Use the start price (close field) for each date
-            })),
-            borderColor: colors[index % colors.length],
-            backgroundColor: colors[index % colors.length] + '20',
-            fill: false,
-            tension: 0.1,
-            yAxisID: isRightAxis ? 'y1' : 'y'
-        };
-    });
-    
-    priceChartInstance = new Chart(ctx, {
-        type: 'line',
-        data: {
-            datasets: priceDatasets
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-                title: {
-                    display: true,
-                    text: `Price Movement - ${new Date(dateFromInput.value).toLocaleDateString()} to ${new Date(dateToInput.value).toLocaleDateString()}`,
-                    font: {
-                        size: 16,
-                        weight: 'bold'
-                    }
-                },
-                legend: {
-                    display: true,
-                    position: 'top'
-                }
-            },
-            scales: {
-                x: {
-                    type: 'time',
-                    time: {
-                        displayFormats: {
-                            day: 'MMM dd',
-                            week: 'MMM dd',
-                            month: 'MMM yyyy',
-                            year: 'yyyy'
-                        }
-                    },
-                    title: {
-                        display: true,
-                        text: 'Date'
-                    }
-                },
-                y: {
-                    type: 'linear',
-                    display: true,
-                    position: 'left',
-                    title: {
-                        display: true,
-                        text: useDualAxis ? 'Price (Lower Range)' : 'Price'
-                    },
-                    grid: {
-                        color: 'rgba(0,0,0,0.1)'
-                    },
-                    ticks: {
-                        callback: function(value) {
-                            return value.toFixed(2);
-                        }
-                    }
-                },
-                ...(useDualAxis ? {
-                    y1: {
-                        type: 'linear',
-                        display: true,
-                        position: 'right',
-                        title: {
-                            display: true,
-                            text: 'Price (Higher Range)'
-                        },
-                        grid: {
-                            drawOnChartArea: false, // Only show grid lines for left axis
-                        },
-                        ticks: {
-                            callback: function(value) {
-                                return value.toFixed(2);
-                            }
-                        }
-                    }
-                } : {})
-            },
-            elements: {
-                point: {
-                    radius: 2,
-                    hoverRadius: 5
-                }
-            }
-        }
-    });
-}
-
-
 
 function calculateHighestReturnCounts(statsData) {
     if (statsData.length <= 1) {
@@ -1850,7 +1706,8 @@ async function analyzeReturns() {
                 
                 datasets.push({
                     name: stock.name,
-                    data: returns
+                    data: returns,
+                    prices: data
                 });
                 
                 const stats = calculateStatistics(returns);
@@ -1873,7 +1730,11 @@ async function analyzeReturns() {
         }
         
         createChart(datasets);
-        createPriceChart(datasets);
+        drawPriceMovementChart(priceChart, datasets.map((dataset, index) => ({
+            name: dataset.name,
+            color: SERIES_COLORS[index % SERIES_COLORS.length],
+            data: dataset.prices
+        })), fromDate, toDate);
         updateStatistics(statsData);
         
         // Calculate and display all-time high performance statistics
